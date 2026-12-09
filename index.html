@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SellerSync — Amazon SP-API integration | Chenfan Technology Co., Ltd.</title>
+<meta name="description" content="SellerSync is an internal, self-authorized integration built and operated by Chenfan Technology Co., Ltd. It connects our own Amazon seller account to our ERP through the Amazon Selling Partner API.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://CHANGE-ME.github.io/spapi-site/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232456e6'/%3E%3Ctext x='16' y='22' font-family='Arial,Helvetica,sans-serif' font-size='17' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SellerSync — Amazon SP-API integration">
+<meta property="og:description" content="An internal, self-authorized integration between our own Amazon seller account and our ERP.">
+</head>
+<body>
+
+<!--
+  ===========================================================================
+  BEFORE YOU PUBLISH — replace these five values everywhere in this file
+  and in privacy.html (search and replace is enough):
+    1. "Chenfan Technology Co., Ltd."  -> your registered company name
+    2. "Chenfan Technology"            -> short company name
+    3. "SellerSync"                    -> your internal system / app name
+    4. spapi@chenfantech.com           -> a real, monitored email address
+    5. https://CHANGE-ME.github.io/spapi-site/  -> your final site URL
+  Keep every factual claim (data scope, retention, security controls) accurate.
+  Amazon only requires a website for PUBLIC developers, but an accurate,
+  reachable page avoids "cannot verify your business" questions.
+  ===========================================================================
+-->
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="#2456e6"/>
+        <path d="M9.6 18.2a6.6 6.6 0 0 1 11.2-4.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20.6 9.9v3.7h-3.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22.4 13.8a6.6 6.6 0 0 1-11.2 4.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M11.4 22.1v-3.7h3.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Chenfan Technology</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#how">How it works</a>
+      <a href="#security">Data &amp; security</a>
+      <a href="#company">Company</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ---------------------------------------------------------------- hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="badge">Internal integration · Self-authorized</p>
+
+        <h1>SellerSync keeps our Amazon account and our ERP in step.</h1>
+
+        <p class="lead">
+          SellerSync is an internal system built and operated by
+          <strong>Chenfan Technology Co., Ltd.</strong> It connects our own Amazon
+          seller account to our internal ERP through the Amazon Selling Partner API
+          (SP-API), so orders, inventory and financial events are recorded once and
+          stay consistent without manual re-keying.
+        </p>
+
+        <p class="note">
+          The system only accesses data belonging to our own seller account.
+          It is not offered for sale, and it does not serve other sellers.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#capabilities">See what it does</a>
+          <a class="btn btn-ghost" href="privacy.html">Privacy policy</a>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>Company</dt>
+          <dd>Chenfan Technology Co., Ltd.</dd>
+        </div>
+        <div>
+          <dt>System</dt>
+          <dd>SellerSync (internal)</dd>
+        </div>
+        <div>
+          <dt>Integration</dt>
+          <dd>Amazon Selling Partner API</dd>
+        </div>
+        <div>
+          <dt>Data scope</dt>
+          <dd>Our own seller account</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------- capabilities -->
+  <section class="section" id="capabilities">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Capabilities</p>
+        <h2>One integration, four jobs</h2>
+        <p>
+          We sell our own products on Amazon and manage everything downstream in a
+          single ERP. SellerSync is the bridge between the two: it moves operational
+          data in both directions on a schedule, and it records what it did so the
+          numbers can be audited later.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <p class="tag">Orders</p>
+          <h3>Order ingestion</h3>
+          <p>
+            New and updated orders are pulled every fifteen minutes and mapped to
+            sales orders in the ERP. Cancellations, buyer-initiated changes and
+            shipment deadlines are carried across as first-class fields, so the
+            warehouse never works from a stale list.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Inventory</p>
+          <h3>Inventory and listings</h3>
+          <p>
+            ERP stock levels are pushed back to listings, while current FBA and
+            merchant-fulfilled availability is pulled in. The reconciliation job
+            flags any SKU where Amazon and the ERP disagree by more than one unit.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Fulfilment</p>
+          <h3>Fulfilment visibility</h3>
+          <p>
+            Inbound shipment plans and their receiving status are tracked against
+            what we actually shipped. Discrepancies surface while a shipment is
+            still open, instead of being discovered at month end.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Finance</p>
+          <h3>Settlement reconciliation</h3>
+          <p>
+            Settlement reports are matched line by line against ERP invoices, so
+            fees, refunds, reimbursements and adjustments are booked to the correct
+            accounting period and can be traced back to a source record.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------------- how -- -->
+  <section class="section section-soft" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Self-authorized, scheduled, and least-privilege</h2>
+        <p>
+          SellerSync is a private application in the Amazon developer console.
+          There is no OAuth consent flow for third parties: we authorize our own
+          seller account once, and the system runs unattended from there.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>Authorize our own account</h3>
+            <p>
+              The integration is authorized by our own seller account through Login
+              with Amazon. The refresh token is held for that single account, and no
+              other seller can grant it access.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Call only the sections we requested</h3>
+            <p>
+              Scheduled jobs call the SP-API sections declared in our developer
+              profile — orders, inventory, fulfilment and finance reporting — and
+              nothing else. Each job has its own credential scope and its own rate
+              limit budget.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div>
+            <h3>Store, reconcile, and log</h3>
+            <p>
+              Responses are normalized into ERP records. Raw payloads are kept for a
+              short window for replay, then purged. Every call and every data access
+              is logged with a request identifier.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- security -- -->
+  <section class="section" id="security">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Data &amp; security</p>
+        <h2>How we protect the data we receive</h2>
+        <p>
+          We treat Amazon data as confidential business data. The controls below are
+          the ones that matter for an integration of this size; they are reviewed
+          whenever the system changes.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Technical controls</h3>
+          <ul class="checks">
+            <li>TLS 1.2 or higher for all transport; AES-256 encryption at rest</li>
+            <li>Separate credentials per environment; secrets in a managed vault, rotated every 90 days</li>
+            <li>Least-privilege API roles, scoped to the sections we actually call</li>
+            <li>SSO with multi-factor authentication for every human operator</li>
+            <li>No inbound database access from the public internet</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Operational controls</h3>
+          <ul class="checks">
+            <li>Every API call and data access logged, retained for 12 months</li>
+            <li>Raw payloads purged after 90 days; business records kept per statutory accounting rules</li>
+            <li>Documented incident response and breach notification procedure</li>
+            <li>Data never sold, and never shared beyond contracted infrastructure providers</li>
+            <li>Access revoked immediately when a team member leaves the project</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p>
+          We handle Amazon data in line with the Amazon Data Protection Policy and
+          the Selling Partner API Developer Agreement. Our
+          <a href="privacy.html">privacy policy</a> describes what we collect, why,
+          and how it is deleted.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- company -- -->
+  <section class="section section-soft" id="company">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Company</p>
+        <h2>Who operates this system</h2>
+      </div>
+
+      <div class="company-card">
+        <div class="pane">
+          <h3>Chenfan Technology Co., Ltd.</h3>
+          <p>
+            Chenfan Technology is an e-commerce company that designs and sells
+            consumer products under its own brands on Amazon marketplaces in North
+            America and Europe. We handle sourcing, listings, fulfilment and
+            after-sales in house.
+          </p>
+          <p>
+            We build our own operational tooling rather than outsourcing order
+            management, because the data models behind our pricing and inventory
+            decisions are specific to how we work. SellerSync is part of that
+            tooling: it exists so that a single ERP remains the source of truth for
+            every channel we sell on.
+          </p>
+          <p>
+            The system is maintained by our small internal engineering team, which
+            also owns data protection for the company.
+          </p>
+        </div>
+
+        <div class="pane">
+          <h3>At a glance</h3>
+          <ul class="meta">
+            <li><span class="k">Legal entity</span><span class="v">Chenfan Technology Co., Ltd.</span></li>
+            <li><span class="k">Business type</span><span class="v">Brand owner &amp; seller</span></li>
+            <li><span class="k">Marketplaces</span><span class="v">NA &amp; EU</span></li>
+            <li><span class="k">System name</span><span class="v">SellerSync</span></li>
+            <li><span class="k">Developer type</span><span class="v">Private / self-authorized</span></li>
+            <li><span class="k">Data subjects</span><span class="v">Our own account only</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- contact -- -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2>Talk to the team behind SellerSync</h2>
+        <p>
+          Questions about the integration, our data handling, or a request to delete
+          data can go to the addresses below. We reply within two business days.
+        </p>
+      </div>
+
+      <div class="contact">
+        <div class="contact-item">
+          <p class="k">Integration &amp; technical</p>
+          <p class="v"><a href="mailto:spapi@chenfantech.com">spapi@chenfantech.com</a></p>
+          <p class="sub">Owner of the SellerSync system and the SP-API developer profile.</p>
+        </div>
+
+        <div class="contact-item">
+          <p class="k">Privacy &amp; data requests</p>
+          <p class="v"><a href="mailto:privacy@chenfantech.com">privacy@chenfantech.com</a></p>
+          <p class="sub">Access, correction and deletion requests under our privacy policy.</p>
+        </div>
+
+        <div class="contact-item">
+          <p class="k">Phone</p>
+          <p class="v">+86 755 8600 0000</p>
+          <p class="sub">Monday to Friday, 09:30–18:30 China Standard Time (UTC+8).</p>
+        </div>
+
+        <div class="contact-item">
+          <p class="k">Registered address</p>
+          <p class="v">Room 1201, Building A, No. 88 Keyuan Road, Nanshan District, Shenzhen, Guangdong 518057, China</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="#2456e6"/>
+          <path d="M9.6 18.2a6.6 6.6 0 0 1 11.2-4.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20.6 9.9v3.7h-3.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22.4 13.8a6.6 6.6 0 0 1-11.2 4.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11.4 22.1v-3.7h3.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Chenfan Technology Co., Ltd.</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#how">How it works</a>
+        <a href="#security">Data &amp; security</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p style="margin:0;">© 2026 Chenfan Technology Co., Ltd. All rights reserved.</p>
+      <p class="legal">
+        Amazon, Amazon Selling Partner API and related marks are trademarks of
+        Amazon.com, Inc. or its affiliates. Chenfan Technology Co., Ltd. is not
+        affiliated with, endorsed by, or sponsored by Amazon. SellerSync is an
+        internal system and is not offered for sale to third parties.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
