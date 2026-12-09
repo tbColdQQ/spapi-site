@@ -1,4 +1,4 @@
-# SellerSync 官网（静态站）
+# sop-simple 官网（静态站）
 
 给亚马逊 SP-API 开发者档案用的静态站点。纯 HTML + CSS，**没有构建步骤、没有外链字体/CDN、没有 JavaScript**，直接丢到 GitHub Pages 就能用。
 
@@ -12,19 +12,24 @@ spapi-site/
 
 ## 一、上传前必须改的内容
 
-打开 `index.html` 和 `privacy.html`，全局替换下面 5 项（VS Code 里 Ctrl+H 即可）：
+公司名和系统名**已经填好**了：
+
+| 位置 | 当前值 |
+|---|---|
+| 公司法定全称 | `Shanghai Chenguangzhi E-Commerce Co., Ltd.`<br>（页面公司区块另有一行中文：上海辰光智电子商务有限公司） |
+| 公司简称（页头/页脚） | `Chenguangzhi` |
+| 系统名 | `sop-simple` |
+
+剩下 1 项需要你补：
 
 | 查找 | 替换成 |
 |---|---|
-| `Chenfan Technology Co., Ltd.` | 你的公司法定全称（与开发者档案、卖家账户主体一致） |
-| `Chenfan Technology` | 公司简称（页头/页脚显示） |
-| `SellerSync` | 你的系统/应用名 |
-| `spapi@chenfantech.com` / `privacy@chenfantech.com` | 真实且有人看的邮箱 |
-| `https://CHANGE-ME.github.io/spapi-site/` | 你的最终站点地址（`index.html` 里的 canonical） |
+| `https://CHANGE-ME.github.io/spapi-site/` | 你的最终站点地址（`index.html` 第 9 行的 canonical） |
 
-另外这两处务必按实际情况改，**不能随便写**：
+联系邮箱已填 `jackniu182@outlook.com`；注册地址已填 `Room 101-J, Building 6, No. 2222 Huancheng Road, Juyuan New Area, Jiading District, Shanghai, China`（中文：上海市嘉定区菊园新区环城路2222号6幢101室J）。
 
-- `index.html` 里 `+86 755 8600 0000` 和深圳的注册地址 → 你的真实电话、地址
+另外这一处务必按实际情况改，**不能随便写**：
+
 - 「数据与安全」和隐私政策里的技术控制（加密、日志保留 12 个月、密钥 90 天轮换等）→ 改成你实际做到的，做不到的删掉。这部分是审核时唯一可能被追问的内容
 
 > 如果只是自己公司内部用（私有开发者），内容真实性比包装重要得多。写清楚"只访问我们自己账户的数据、不对外销售"比写一堆营销话术更有用。
