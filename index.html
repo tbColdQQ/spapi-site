@@ -77,9 +77,10 @@
 
         <p class="note">
           The system only accesses data belonging to our own seller account, in the
-          United States and Canada. Access is read-only — we never write quantities
-          back to our listings. It is not offered for sale, and it does not serve
-          other sellers.
+          United States and Canada. Reads cover orders, inventory, finance and account
+          health; writes are limited to our own listing content, inbound shipment plans
+          and shipping labels. It is not offered for sale, and it does not serve other
+          sellers.
         </p>
 
         <div class="actions">
@@ -103,7 +104,7 @@
         </div>
         <div>
           <dt>Data scope</dt>
-          <dd>Own account, read-only</dd>
+          <dd>Own account only</dd>
         </div>
       </dl>
     </div>
@@ -114,12 +115,13 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Capabilities</p>
-        <h2>One integration, four jobs</h2>
+        <h2>One integration, six jobs</h2>
         <p>
           We sell our own products on Amazon and manage everything downstream in a
-          single ERP. sop-simple is the bridge between the two: it reads Amazon data
-          on a schedule, in one direction only, and records what it did so the
-          numbers can be audited later.
+          single ERP. sop-simple is the bridge between the two: it reads orders,
+          inventory, finance and account data on a schedule, keeps our own listings
+          and shipments in step, and records what it did so the numbers can be
+          audited later.
         </p>
       </div>
 
@@ -141,18 +143,30 @@
           <p>
             Current FBA and merchant-fulfilled availability is pulled in and compared
             with ERP stock on hand. A reconciliation job flags any SKU where Amazon and
-            the ERP disagree by more than one unit. This is a read-only view: we never
-            write quantities back to our listings.
+            the ERP disagree by more than one unit, so overselling is caught early.
+            We never adjust inventory quantities through the API.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Listings</p>
+          <h3>Listing content</h3>
+          <p>
+            Catalogue items, attributes and A+ modules are pulled so the ERP product
+            master matches what is live. When a title, bullet or attribute on one of
+            our own ASINs is wrong, the correction is pushed from the ERP — for that
+            ASIN only, never for another seller.
           </p>
         </article>
 
         <article class="card">
           <p class="tag">Fulfilment</p>
-          <h3>Fulfilment visibility</h3>
+          <h3>Inbound and shipping</h3>
           <p>
-            Inbound shipment plans and their receiving status are tracked against
-            what we actually shipped. Discrepancies surface while a shipment is
-            still open, instead of being discovered at month end.
+            Inbound shipment plans and their receiving status are tracked against what
+            we actually shipped, so discrepancies surface while a shipment is still
+            open. For merchant-fulfilled orders the system buys labels and writes the
+            tracking number back to the ERP.
           </p>
         </article>
 
@@ -163,6 +177,16 @@
             Settlement reports are matched line by line against ERP invoices, so
             fees, refunds, reimbursements and adjustments are booked to the correct
             accounting period and can be traced back to a source record.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Account</p>
+          <h3>Account health</h3>
+          <p>
+            Late shipment rate, cancellation rate and policy notices are pulled for our
+            own account and shown next to the operational data that drives them, so a
+            problem is acted on before it affects account eligibility.
           </p>
         </article>
       </div>
@@ -199,9 +223,9 @@
             <h3>Call only the sections we requested</h3>
             <p>
               Scheduled jobs call the SP-API sections declared in our developer
-              profile — orders, inventory, fulfilment and finance reporting — and
-              nothing else. Each job has its own credential scope and its own rate
-              limit budget.
+              profile — orders, inventory, listings, fulfilment, finance and account
+              health — and nothing else. Each job has its own credential scope and its
+              own rate limit budget.
             </p>
           </div>
         </div>
@@ -307,7 +331,7 @@
             <li><span class="k">Marketplaces</span><span class="v">US &amp; Canada</span></li>
             <li><span class="k">System name</span><span class="v">sop-simple</span></li>
             <li><span class="k">Developer type</span><span class="v">Private / self-authorized</span></li>
-            <li><span class="k">Data subjects</span><span class="v">Our own account, read-only</span></li>
+            <li><span class="k">Data subjects</span><span class="v">Our own account only</span></li>
           </ul>
         </div>
       </div>
