@@ -1,0 +1,38 @@
+Business background
+Shanghai Chenguangzhi E-Commerce Co., Ltd. is a brand owner and seller of consumer products. We sell only our own inventory, under our own brand, on Amazon.com (United States) and Amazon.ca (Canada). We hold no selling accounts in Europe or any other region and never sell on behalf of third parties. Sourcing, listing, fulfilment and after-sales are handled in house.
+
+The application
+sop-simple is an internal back-office system that connects our own Amazon seller account to the ERP that runs our business. It is a private, self-authorized application: registered to our own seller account, not published in the Selling Partner Appstore, and not authorizable by any other seller. Its users are our own operations and finance staff.
+
+How each requested role is used
+Product Listing: we retrieve our own catalogue items and listing content (titles, bullets, attributes, images and A+ modules) so the product master in our ERP matches what is live on both marketplaces. When content for one of our own ASINs is wrong, we correct it through the same integration, for that ASIN only and for no other seller.
+
+Pricing: we retrieve current prices, competitive offers and Buy Box data for our own ASINs so prices and margin rules are checked against the market, not a spreadsheet snapshot.
+
+Amazon Fulfillment: we retrieve inbound shipment plans, their receiving status and FBA inventory levels, and match them against the shipments we recorded; we also create inbound shipment plans for stock we send to Amazon, so receiving discrepancies are found while a shipment is still open.
+
+Merchant Fulfillment: for merchant-fulfilled orders we retrieve eligible delivery services and purchase shipping labels, so tracking numbers and carrier data reach the ERP without manual entry.
+
+Inventory and Order Tracking: every 15 minutes we retrieve new and updated orders, cancellation and buyer-initiated change events, and FBA inventory summaries, and create matching sales orders in the ERP. Fulfilment therefore never works from a stale list.
+
+Finance and Accounting Reports: we retrieve settlement reports and related financial data and match them line by line against ERP invoices, so fees, refunds, reimbursements and adjustments are posted to the correct accounting period.
+
+Selling Partner Insights: we retrieve account and performance information for our own account, such as late shipment rate, cancellation rate and policy notices, so problems are caught before they affect account eligibility.
+
+Scope note: sales, inventory, pricing and settlement reporting are live today. Updating listing content, creating inbound shipment plans and purchasing shipping labels will be enabled later, for our own ASINs and orders only.
+
+Data flow, writes and personal data
+Amazon data flows into our ERP. Writes are limited to our own account and cover only three things: listing content for our own ASINs, inbound shipment plans for stock we send to Amazon, and shipping labels for merchant-fulfilled orders. We never adjust inventory quantities, never change prices automatically, and never touch another seller's data or listings.
+
+Order records retrieved from the API include buyer name and shipping address. Because the system is used for reporting rather than fulfilment, those fields are not persisted: we store order date, marketplace, SKU, quantity, item price, fees and the destination state or country, and use the state or country only for sales-by-region reporting. Buyer names, street addresses and contact details are discarded when the response is processed. We do not sell Amazon data.
+
+Records are stored in our ERP database, encrypted at rest with AES-256 and transmitted only over TLS 1.2 or higher. Raw payloads are kept for 90 days for replay and troubleshooting, then purged; accounting records are retained as required by applicable tax and accounting law.
+
+Access and security
+Credentials are kept in a managed secrets vault and rotated every 90 days, with separate credentials per environment. The integration runs under a dedicated service account whose roles are limited to the sections above. Human access requires SSO with multi-factor authentication, and every API call and data access is logged for 12 months. We maintain a documented incident response procedure and would notify Amazon and affected parties as required by the Data Protection Policy.
+
+Why the API is necessary
+Our team previously downloaded reports manually and re-keyed them, which produced late and occasionally inaccurate stock, listing and accounting records. SP-API lets us reconcile daily instead of monthly, keep listing content aligned with the ERP, and leaves an auditable trail for every figure in our books.
+
+Scope limits
+This application serves only our own seller account, is not offered for sale, and does not process data belonging to other sellers or their buyers.
