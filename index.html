@@ -76,8 +76,10 @@
         </p>
 
         <p class="note">
-          The system only accesses data belonging to our own seller account.
-          It is not offered for sale, and it does not serve other sellers.
+          The system only accesses data belonging to our own seller account, in the
+          United States and Canada. Access is read-only — we never write quantities
+          back to our listings. It is not offered for sale, and it does not serve
+          other sellers.
         </p>
 
         <div class="actions">
@@ -101,7 +103,7 @@
         </div>
         <div>
           <dt>Data scope</dt>
-          <dd>Our own seller account</dd>
+          <dd>Own account, read-only</dd>
         </div>
       </dl>
     </div>
@@ -115,8 +117,8 @@
         <h2>One integration, four jobs</h2>
         <p>
           We sell our own products on Amazon and manage everything downstream in a
-          single ERP. sop-simple is the bridge between the two: it moves operational
-          data in both directions on a schedule, and it records what it did so the
+          single ERP. sop-simple is the bridge between the two: it reads Amazon data
+          on a schedule, in one direction only, and records what it did so the
           numbers can be audited later.
         </p>
       </div>
@@ -135,11 +137,12 @@
 
         <article class="card">
           <p class="tag">Inventory</p>
-          <h3>Inventory and listings</h3>
+          <h3>Inventory visibility</h3>
           <p>
-            ERP stock levels are pushed back to listings, while current FBA and
-            merchant-fulfilled availability is pulled in. The reconciliation job
-            flags any SKU where Amazon and the ERP disagree by more than one unit.
+            Current FBA and merchant-fulfilled availability is pulled in and compared
+            with ERP stock on hand. A reconciliation job flags any SKU where Amazon and
+            the ERP disagree by more than one unit. This is a read-only view: we never
+            write quantities back to our listings.
           </p>
         </article>
 
@@ -279,8 +282,8 @@
           <p class="legal-name" lang="zh-CN">上海辰光智电子商务有限公司</p>
           <p>
             Chenguangzhi is an e-commerce company that designs and sells
-            consumer products under its own brands on Amazon marketplaces in North
-            America and Europe. We handle sourcing, listings, fulfilment and
+            consumer products under its own brands on Amazon marketplaces in the
+            United States and Canada. We handle sourcing, listings, fulfilment and
             after-sales in house.
           </p>
           <p>
@@ -301,10 +304,10 @@
           <ul class="meta">
             <li><span class="k">Legal entity</span><span class="v">Shanghai Chenguangzhi E-Commerce Co., Ltd.</span></li>
             <li><span class="k">Business type</span><span class="v">Brand owner &amp; seller</span></li>
-            <li><span class="k">Marketplaces</span><span class="v">NA &amp; EU</span></li>
+            <li><span class="k">Marketplaces</span><span class="v">US &amp; Canada</span></li>
             <li><span class="k">System name</span><span class="v">sop-simple</span></li>
             <li><span class="k">Developer type</span><span class="v">Private / self-authorized</span></li>
-            <li><span class="k">Data subjects</span><span class="v">Our own account only</span></li>
+            <li><span class="k">Data subjects</span><span class="v">Our own account, read-only</span></li>
           </ul>
         </div>
       </div>
